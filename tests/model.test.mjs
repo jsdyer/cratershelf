@@ -1,21 +1,34 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { kilometres, select } from "../web/model.mjs";
+const sample = [
+  {
+    name: "Québec example",
+    reference: "Source A",
+    rock: "mixed",
+    diameter: 5,
+    latitude: 50,
+    longitude: -70,
+  },
+  {
+    name: "Sample",
+    reference: "Source B",
+    rock: "mixed",
+    diameter: 25,
+    latitude: 51,
+    longitude: -70,
+  },
+];
+test("unlisted custom coordinates, accent folding and one-degree distance", () => {
+  assert.equal(
+    select(sample, { query: "quebec a" })[0].r.name,
+    "Québec example",
+  );
+  assert.equal(select(sample, { query: "absent" }).length, 0);
+  assert.equal(select(sample, { sort: "size" })[0].r.name, "Sample");
+  assert.equal(
+    select(sample, { sort: "distance", point: [50, -70] })[0].distance,
+    0,
+  );
+  assert.ok(Math.abs(kilometres(50, -70, sample[1]) - 111.195) < 0.002);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

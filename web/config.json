@@ -1,0 +1,64 @@
+{
+  "search_title": "Canadian impact craters, ages and diameters",
+  "directory_description": "Browse the Canadian structures in Table 1 of the September 2019 compilation by Schmieder and Kring. Each profile preserves the authors’ recommended age and evidence.",
+  "featured": [
+    "montagnais",
+    "manicouagan",
+    "sudbury",
+    "new-quebec-pingualuit"
+  ],
+  "locations": [
+    [
+      "Halifax",
+      44.6488,
+      -63.5752
+    ],
+    [
+      "Langley",
+      49.1044,
+      -122.6604
+    ],
+    [
+      "Montréal",
+      45.5019,
+      -73.5674
+    ],
+    [
+      "Yellowknife",
+      62.454,
+      -114.3718
+    ]
+  ],
+  "related": [
+    [
+      "Fireball Ledger",
+      "https://coolcode.ca/fireballledger/"
+    ],
+    [
+      "Fossil Neighbours",
+      "https://coolcode.ca/fossilneighbours/"
+    ],
+    [
+      "Planetary place names",
+      "https://coolcode.ca/otherworldnames/"
+    ],
+    [
+      "Reading the Montagnais impact crater",
+      "https://coolcode.ca/field-notes/montagnais-impact-crater/"
+    ]
+  ],
+  "sources": [
+    [
+      "Schmieder & Kring (2020), Table 1",
+      "https://doi.org/10.1089/ast.2019.2085"
+    ],
+    [
+      "Open-access article",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6987741/#tb1"
+    ],
+    [
+      "Creative Commons Attribution 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  ]
+}

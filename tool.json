@@ -1,16 +1,31 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "cratershelf",
+  "title": "Crater Shelf",
+  "description": "Compare confirmed Canadian impact structures by diameter, published age, target rock and distance from a location.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "geology",
+    "craters",
+    "deep time"
+  ],
+  "icon": "map",
+  "url": "/cratershelf/",
+  "source": "https://github.com/jsdyer/cratershelf",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Schmieder and Kring’s September 2019 compilation records the ages, sizes and locations of Canadian impact structures."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Canadian impact structure profiles"
+  },
+  "dataset": {
+    "title": "Canadian impact structures from Schmieder and Kring",
+    "file": "data/catalogue.json",
+    "format": "JSON",
+    "section": "sources"
   }
 }
