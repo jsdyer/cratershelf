@@ -44,7 +44,16 @@ class PublicationTests(unittest.TestCase):
                     r'<script type="application/ld\+json">(.*?)</script>', home
                 ).group(1)
             )["@graph"]
-            self.assertEqual(len(urls), len(data["records"]) + 2)
+            self.assertEqual(len(urls), len(data["records"]) + 3)
+            compare = (out / "compare/index.html").read_text()
+            self.assertIn(base + "compare/", urls)
+            self.assertIn("twice as wide", home)
+            self.assertIn('transform="scale(0.5)"', compare)
+            self.assertEqual(compare.count("data-against="), len(data["records"]))
+            self.assertIn("36 m", compare)
+            self.assertIn("Table 1, row 197", compare)
+            self.assertIn("../../compare/#a=montagnais&amp;b=sudbury",
+                          (out / "results/montagnais/index.html").read_text())
             dataset = next(item for item in graph if item["@type"] == "Dataset")
             self.assertEqual(len(dataset["creator"]), 2)
             self.assertEqual(
@@ -65,3 +74,18 @@ class PublicationTests(unittest.TestCase):
         for r in records:
             self.assertTrue(age(r).startswith(r["age"]))
             self.assertTrue(r["reference"])
+
+    def test_extra_structure_and_invalid_diameter(self):
+        from diameters import comparison
+
+        config = json.loads((ROOT / "web/config.json").read_text())
+        data = json.loads((ROOT / "web/data/catalogue.json").read_text())
+        extra = dict(data["records"][0], id="extra", name="Test & more", diameter=400)
+        data["records"].append(extra)
+        chart = comparison(data, config, full=True)
+        self.assertIn("Test &amp; more", chart)
+        self.assertIn("The full width is 400 km", chart)
+        self.assertIn('data-against="extra"', chart)
+        extra["diameter"] = 0
+        with self.assertRaises(ValueError):
+            comparison(data, config)

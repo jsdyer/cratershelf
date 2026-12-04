@@ -1,13 +1,17 @@
 {
   "id": "cratershelf",
   "title": "Crater Shelf",
-  "description": "Compare confirmed Canadian impact structures by diameter, published age, target rock and distance from a location.",
+  "description": "See Canadian impact craters side by side at the same scale. Compare their diameters, ages, target rocks and distances from a location.",
   "category": "places",
   "tags": [
     "Canada",
     "geology",
     "craters",
-    "deep time"
+    "deep time",
+    "diameter",
+    "impact structures",
+    "Sudbury",
+    "Manicouagan"
   ],
   "icon": "map",
   "url": "/cratershelf/",
@@ -27,5 +31,11 @@
     "file": "data/catalogue.json",
     "format": "JSON",
     "section": "sources"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "compare/",
+      "title": "Compare Canadian impact crater diameters to scale"
+    }
+  ]
 }

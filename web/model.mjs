@@ -36,3 +36,27 @@ export function select(
             : 0) || a.r.name.localeCompare(b.r.name, "en-CA"),
     );
 }
+
+export function pairMetrics(a, b) {
+  if (![a, b].every(n => Number.isFinite(n) && n > 0))
+    throw new RangeError("Expected positive finite diameters");
+  const maximum = Math.max(a, b);
+  const width = maximum / Math.min(a, b);
+  return { scales: [a / maximum, b / maximum], width, area: width ** 2 };
+}
+
+export function pairFromHash(hash, ids, fallback) {
+  const params = new URLSearchParams(hash.replace(/^#/, ""));
+  const pair = [params.get("a"), params.get("b")];
+  return pair.every(id => ids.has(id)) ? pair : fallback;
+}
+
+export function comparisonText(a, b) {
+  const { width, area } = pairMetrics(a.km, b.km);
+  if (width === 1) return "Both have the same listed diameter and circular area.";
+  const [big, small] = a.km > b.km ? [a, b] : [b, a];
+  if (width === 2) return big.name + " is twice as wide as " + small.name + ". Its circle covers four times the area.";
+  const n = v => v.toLocaleString("en-CA", { maximumSignificantDigits: 4 });
+  return big.name + " is about " + n(width) + " times as wide as " + small.name +
+    ". Its circle covers about " + n(area) + " times the area.";
+}

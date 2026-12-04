@@ -60,5 +60,50 @@
       "Creative Commons Attribution 4.0",
       "https://creativecommons.org/licenses/by/4.0/"
     ]
+  ],
+  "comparisons": [
+    [
+      "The two largest",
+      "sudbury",
+      "manicouagan"
+    ],
+    [
+      "The Clearwater lakes",
+      "west-clearwater-lake",
+      "east-clearwater-lake"
+    ],
+    [
+      "Montagnais and Pingualuit",
+      "montagnais",
+      "new-quebec-pingualuit"
+    ],
+    [
+      "Two small craters",
+      "holleford",
+      "whitecourt"
+    ],
+    [
+      "45 km against 36 m",
+      "montagnais",
+      "whitecourt"
+    ]
+  ],
+  "distances": [
+    [
+      "10 km run",
+      10
+    ],
+    [
+      "1 km walk",
+      1
+    ],
+    [
+      "100 m sprint",
+      0.1
+    ],
+    [
+      "42.195 km marathon",
+      42.195
+    ]
   ]
 }

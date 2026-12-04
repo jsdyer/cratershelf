@@ -7,6 +7,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+from diameters import comparison
 from profiles import directory, homepage, make_pages, schema
 from search_metadata import add_search_metadata
 
@@ -57,9 +58,9 @@ def build(root=ROOT):
                 ISSUE=esc(tool["id"]),
                 REPO=esc(tool["source"]),
                 SCRIPT=(
-                    '<script type="module" src="./app.mjs"></script>'
-                    if not route
-                    else ""
+                    (f'<script type="module" src="{prefix}compare.mjs"></script>'
+                     if route in ("", "compare/") else "")
+                    + ('<script type="module" src="./app.mjs"></script>' if not route else "")
                 ),
             )
             for key, val in stamp.items():
@@ -79,8 +80,15 @@ def build(root=ROOT):
             "",
             config["search_title"],
             tool["description"],
-            homepage(snapshot, config, pages),
+            comparison(snapshot, config) + homepage(snapshot, config, pages),
             "./",
+        )
+        render(
+            "compare/",
+            "Canadian impact craters to scale",
+            "Open a circle for the crater’s age and location. Choose any two Canadian structures below to compare widths and circular areas.",
+            comparison(snapshot, config, full=True),
+            "../",
         )
         render(
             "results/",

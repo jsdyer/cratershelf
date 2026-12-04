@@ -1,6 +1,7 @@
 """Generate site profiles without rounding away the source's geological uncertainty."""
 
 from html import escape
+from diameters import fragment
 from urllib.parse import urlencode
 from math import asin, cos, radians, sin, sqrt
 
@@ -52,7 +53,7 @@ def homepage(snapshot, config, pages):
         f'<tr><td><a href="results/{r["id"]}/">{esc(r["name"])}</a></td><td>{r["diameter"]:g}</td><td>{esc(age(r))}</td><td>{esc(r["rock"])}</td><td>—</td></tr>'
         for r in rows
     )
-    return f"""<p class="context">Table 1 · {esc(snapshot['edition'])} compilation · {len(pages)} Canadian structures. Ages are millions of years before present (Ma).</p>
+    return f"""<h2 id="catalogue">Find a structure</h2><p class="context">Table 1 · {esc(snapshot['edition'])} compilation · {len(pages)} Canadian structures. Ages are millions of years before present (Ma).</p>
 <form id="search"><label>Name or reference<input id="q" type="search" placeholder="Try Montagnais"></label>
 <label>Target rock<select id="rock"><option value="">All rock types</option>{''.join('<option>'+esc(x)+'</option>' for x in rocks)}</select></label>
 <label>Sort by<select id="sort"><option value="size">Largest diameter</option><option value="name">Name</option><option value="distance">Nearest to coordinates</option></select></label>
@@ -65,7 +66,7 @@ def homepage(snapshot, config, pages):
 
 
 def directory(pages):
-    return links(pages, "./") + '<p><a href="../">Search and compare structures</a></p>'
+    return '<p><a href="../compare/">Compare diameters to scale</a></p>' + links(pages, "./") + '<p><a href="../">Search and compare structures</a></p>'
 
 
 def make_pages(snapshot, config):
@@ -101,9 +102,10 @@ def make_pages(snapshot, config):
             + "/"
             + str(r["longitude"])
         )
-        body = f"""<section class="panel"><h2>Published measurements</h2><dl>{details}</dl><p><a href="{esc(map_url)}">View the published coordinates on OpenStreetMap</a></p></section>
+        other = next(i for i in config["comparisons"][0][1:] if i != r["id"])
+        body = f"""<p><a href="../../compare/{fragment(r['id'], other)}">See {esc(label)} to scale beside another structure</a></p><section class="panel"><h2>Published measurements</h2><dl>{details}</dl><p><a href="{esc(map_url)}">View the published coordinates on OpenStreetMap</a></p></section>
 <section><h2>Nearby structures in this compilation</h2><ul>{near}</ul><p>Distances are straight-line centre-to-centre estimates. The authors report impact ages in millions of years (Ma). Limits, ranges and question marks retain their published meaning.</p></section>
-<p><a href="../../?{esc(urlencode({'q':label}))}">Open {esc(label)} in the search</a></p>"""
+<p><a href="../../?{esc(urlencode({'q':label}))}#catalogue">Open {esc(label)} in the search</a></p>"""
         yield dict(
             slug=r["id"],
             name=label,
